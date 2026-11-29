@@ -1,9 +1,9 @@
-import { useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import {
   motion, useMotionValue, useScroll, useSpring, useTransform,
   type MotionValue,
 } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Github, Instagram, Linkedin } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, Copy, Github, Instagram, Linkedin, Mail, X } from 'lucide-react'
 
 const portrait = '/arsh-profile.png'
 const decorations = [
@@ -21,8 +21,8 @@ function FadeIn({ children, delay = 0, duration = .7, x = 0, y = 30, className =
   return <motion.div className={className} initial={{ opacity: 0, x, y }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true, margin: '50px', amount: 0 }} transition={{ delay, duration, ease: [.25, .1, .25, 1] }}>{children}</motion.div>
 }
 
-function ContactButton({ className = '' }: { className?: string }) {
-  return <a className={`contact-button ${className}`} href="mailto:arshshaurya00@gmail.com">Contact Me <ArrowUpRight size={18} strokeWidth={2.4} /></a>
+function ContactButton({ className = '', onClick }: { className?: string; onClick: () => void }) {
+  return <button className={`contact-button ${className}`} type="button" onClick={onClick}>Contact Me <ArrowUpRight size={18} strokeWidth={2.4} /></button>
 }
 
 function Magnet({ children }: { children: ReactNode }) {
@@ -40,14 +40,14 @@ function Magnet({ children }: { children: ReactNode }) {
   return <motion.div ref={ref} className={`magnet ${active ? 'magnet-active' : ''}`} style={{ x, y }} onMouseMove={move} onMouseLeave={reset}>{children}</motion.div>
 }
 
-function Hero() {
+function Hero({ onContact }: { onContact: () => void }) {
   return <section id="top" className="hero">
     <nav className="navbar" aria-label="Main navigation">
-      <FadeIn delay={0} y={-20} className="nav-links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></FadeIn>
+      <FadeIn delay={0} y={-20} className="nav-links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><button type="button" onClick={onContact}>Contact</button></FadeIn>
     </nav>
     <div className="hero-title-clip"><FadeIn delay={.15} y={40}><h1 className="hero-heading">Hi, i&apos;m Arsh</h1></FadeIn></div>
     <Magnet><FadeIn delay={.6} y={30} className="portrait-wrap"><img className="hero-portrait" src={portrait} alt="Arsh, web developer" /></FadeIn></Magnet>
-    <div className="hero-bottom"><FadeIn delay={.35} y={20}><p className="hero-tagline">an experienced web developer creating useful digital experiences</p></FadeIn><FadeIn delay={.5} y={20}><ContactButton /></FadeIn></div>
+    <div className="hero-bottom"><FadeIn delay={.35} y={20}><p className="hero-tagline">an experienced web developer creating useful digital experiences</p></FadeIn><FadeIn delay={.5} y={20}><ContactButton onClick={onContact} /></FadeIn></div>
     <a href="#gallery" className="scroll-cue" aria-label="Scroll to selected work"><ArrowDown size={17} /></a>
   </section>
 }
@@ -89,11 +89,11 @@ function RevealChar({ progress, index, total, children }: { progress: MotionValu
   return <motion.span style={{ opacity }}>{children}</motion.span>
 }
 
-function About() {
+function About({ onContact }: { onContact: () => void }) {
   const copy = "I’m Arsh, an experienced web developer who builds websites and useful digital experiences. I enjoy turning ideas into clear, easy-to-use interfaces and working with practical technology. My Smart Umbrella project brings together a student portal, operator dashboard, ESP32 stations, RFID access, rain detection, and transaction tracking."
   return <section id="about" className="about-section">
     {decorations.map((item) => <FadeIn key={item.alt} delay={item.delay} duration={.9} x={item.x} className={item.className}><img src={item.src} loading="lazy" alt={item.alt} /></FadeIn>)}
-    <div className="about-content"><FadeIn><h2 className="hero-heading section-heading">About me</h2></FadeIn><FadeIn delay={.1} className="about-copy-wrap"><AnimatedText text={copy} /></FadeIn><FadeIn delay={.25}><ContactButton /></FadeIn></div>
+    <div className="about-content"><FadeIn><h2 className="hero-heading section-heading">About me</h2></FadeIn><FadeIn delay={.1} className="about-copy-wrap"><AnimatedText text={copy} /></FadeIn><FadeIn delay={.25}><ContactButton onClick={onContact} /></FadeIn></div>
   </section>
 }
 
@@ -127,8 +127,27 @@ function ProjectProgressCard({ project, index, total }: { project: typeof projec
   return <div ref={ref} className="project-card-container"><ProjectCard project={project} index={index} total={total} progress={scrollYProgress} /></div>
 }
 
+function ContactModal({ onClose }: { onClose: () => void }) {
+  const [copied, setCopied] = useState(false)
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose() }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [onClose])
+
+  const subject = encodeURIComponent('Website enquiry')
+  const message = encodeURIComponent('Hi Arsh, I saw your portfolio and would like to talk about a website. Let’s connect!')
+  return <div className="contact-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}><section className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"><header className="contact-modal-header"><span>CONTACT ARSH</span><button type="button" aria-label="Close contact options" onClick={onClose}><X size={20}/></button></header><div className="contact-modal-body"><span className="contact-modal-kicker">LET&apos;S CONNECT</span><h2 id="contact-modal-title">Choose how to reach me.</h2><p>Pick a contact option below. Email opens with a message ready to send.</p><div className="contact-option-grid">
+    <a className="contact-option" href={`mailto:arshshaurya00@gmail.com?subject=${subject}&body=${message}`}><span className="contact-option-icon"><Mail size={20}/></span><span><strong>Email Arsh</strong><small>Opens a ready-to-send email</small></span><ArrowUpRight size={18}/></a>
+    <a className="contact-option" href="https://www.linkedin.com/in/arsh-raj-b6a628315" target="_blank" rel="noreferrer"><span className="contact-option-icon"><Linkedin size={20}/></span><span><strong>LinkedIn</strong><small>Open Arsh&apos;s profile</small></span><ArrowUpRight size={18}/></a>
+    <a className="contact-option" href="https://www.instagram.com/shauryaarsh_/" target="_blank" rel="noreferrer"><span className="contact-option-icon"><Instagram size={20}/></span><span><strong>Instagram</strong><small>Open Arsh&apos;s profile</small></span><ArrowUpRight size={18}/></a>
+    <a className="contact-option" href="https://github.com/arshshaurya01" target="_blank" rel="noreferrer"><span className="contact-option-icon"><Github size={20}/></span><span><strong>GitHub</strong><small>Explore Arsh&apos;s work</small></span><ArrowUpRight size={18}/></a>
+  </div><div className="contact-ready-message"><span>Message to use: “Hi Arsh, I saw your portfolio and would like to talk about a website. Let’s connect!”</span><button type="button" onClick={async () => { await navigator.clipboard.writeText('Hi Arsh, I saw your portfolio and would like to talk about a website. Let’s connect!'); setCopied(true); window.setTimeout(() => setCopied(false), 1800) }}>{copied ? <Check size={14}/> : <Copy size={14}/>} {copied ? 'COPIED' : 'COPY MESSAGE'}</button><small>Email opens with this message ready. Copy it for a social message.</small></div></div></section></div>
+}
+
 function App() {
-  return <main className="page"><Hero /><Marquee /><About /><Services /><Projects /><PrivacyPolicy /><footer id="contact" className="footer"><div className="footer-brand"><span>ARSH <i>®</i></span><small>WEB DEVELOPER</small></div><nav className="footer-links" aria-label="Footer navigation"><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#projects">PROJECTS</a><a href="#privacy">PRIVACY</a></nav><div className="footer-socials"><a href="https://www.linkedin.com/in/arsh-raj-b6a628315" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15}/> LINKEDIN <ArrowUpRight size={15}/></a><a href="https://github.com/arshshaurya01/arsh-portfolio" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={15}/> GITHUB <ArrowUpRight size={15}/></a><a href="https://www.instagram.com/shauryaarsh_/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={15}/> INSTAGRAM <ArrowUpRight size={15}/></a></div><a className="footer-email" href="mailto:arshshaurya00@gmail.com">EMAIL <ArrowUpRight size={16}/></a><span className="footer-copyright">© {new Date().getFullYear()} ARSH</span></footer></main>
+  const [contactOpen, setContactOpen] = useState(false)
+  return <main className="page"><Hero onContact={() => setContactOpen(true)} /><Marquee /><About onContact={() => setContactOpen(true)} /><Services /><Projects /><PrivacyPolicy /><footer id="contact" className="footer"><div className="footer-brand"><span>ARSH <i>®</i></span><small>WEB DEVELOPER</small></div><nav className="footer-links" aria-label="Footer navigation"><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#projects">PROJECTS</a><a href="#privacy">PRIVACY</a></nav><div className="footer-socials"><a href="https://www.linkedin.com/in/arsh-raj-b6a628315" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15}/> LINKEDIN <ArrowUpRight size={15}/></a><a href="https://github.com/arshshaurya01/arsh-portfolio" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={15}/> GITHUB <ArrowUpRight size={15}/></a><a href="https://www.instagram.com/shauryaarsh_/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={15}/> INSTAGRAM <ArrowUpRight size={15}/></a></div><a className="footer-email" href="mailto:arshshaurya00@gmail.com">EMAIL <ArrowUpRight size={16}/></a><span className="footer-copyright">© {new Date().getFullYear()} ARSH</span></footer>{contactOpen && <ContactModal onClose={() => setContactOpen(false)} />}</main>
 }
 
 export default App
