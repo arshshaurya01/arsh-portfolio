@@ -3,7 +3,7 @@ import {
   motion, useMotionValue, useScroll, useSpring, useTransform,
   type MotionValue,
 } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, MessageCircle, Phone } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Github, Instagram, Linkedin } from 'lucide-react'
 
 const portrait = '/arsh-profile.png'
 const decorations = [
@@ -12,7 +12,7 @@ const decorations = [
   { src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png', className: 'decor lego', x: 80, delay: .15, alt: '3D building block' },
   { src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png', className: 'decor object-right', x: 80, delay: .3, alt: 'Abstract 3D sculpture' },
 ]
-const services = [['Website Development', 'Building websites and practical web experiences. Project experience includes JavaScript, HTML/CSS, Node.js, and live dashboard interfaces.']]
+const services = [['Website Development', 'Personal and project websites with clear layouts, responsive pages, and practical features. My project work includes HTML, CSS, JavaScript, Node.js, and live dashboard interfaces.']]
 const projects = [{ name: 'Smart Umbrella — Campus Sharing System', type: 'Personal · Working prototype' }]
 
 function FadeIn({ children, delay = 0, duration = .7, x = 0, y = 30, className = '' }: {
@@ -90,7 +90,7 @@ function RevealChar({ progress, index, total, children }: { progress: MotionValu
 }
 
 function About() {
-  const copy = "I’m Arsh, a web developer who enjoys turning ideas into clear, useful websites. I work with HTML, CSS, JavaScript, and Node.js to build smooth, easy-to-use digital experiences. I care about thoughtful details, practical solutions, and creating technology that works well for people."
+  const copy = "I’m Arsh, an experienced web developer who builds websites and useful digital experiences. I enjoy turning ideas into clear, easy-to-use interfaces and working with practical technology. My Smart Umbrella project brings together a student portal, operator dashboard, ESP32 stations, RFID access, rain detection, and transaction tracking."
   return <section id="about" className="about-section">
     {decorations.map((item) => <FadeIn key={item.alt} delay={item.delay} duration={.9} x={item.x} className={item.className}><img src={item.src} loading="lazy" alt={item.alt} /></FadeIn>)}
     <div className="about-content"><FadeIn><h2 className="hero-heading section-heading">About me</h2></FadeIn><FadeIn delay={.1} className="about-copy-wrap"><AnimatedText text={copy} /></FadeIn><FadeIn delay={.25}><ContactButton /></FadeIn></div>
@@ -98,7 +98,11 @@ function About() {
 }
 
 function Services() {
-  return <section id="services" className="services-section"><FadeIn><h2 className="section-heading services-heading">Services</h2></FadeIn><div className="service-list">{services.map(([name, description], index) => <FadeIn key={name} delay={index * .1} className="service-item"><span className="service-number">{String(index + 1).padStart(2, '0')}</span><div className="service-copy"><h3>{name}</h3><p>{description}</p></div></FadeIn>)}</div></section>
+  return <section id="services" className="services-section"><FadeIn><h2 className="section-heading services-heading">Services</h2></FadeIn><div className="service-list">{services.map(([name, description], index) => <FadeIn key={name} delay={index * .1} className="service-item"><span className="service-number">{String(index + 1).padStart(2, '0')}</span><div className="service-copy"><h3>{name}</h3><p>{description}</p></div></FadeIn>)}</div><FadeIn className="skills-block"><span className="skills-kicker">TOOLS USED IN MY PROJECTS</span><div className="skills-list"><span>HTML / CSS</span><span>JavaScript</span><span>Node.js</span><span>ESP32</span><span>RFID</span><span>Rain sensing</span></div></FadeIn></section>
+}
+
+function PrivacyPolicy() {
+  return <section id="privacy" className="privacy-section"><div className="privacy-inner"><span className="privacy-kicker">SITE INFORMATION</span><h2>Privacy Policy</h2><p className="privacy-updated">Last updated: November 30, 2026</p><p>This portfolio is a personal showcase. It does not have a contact form, account sign-in, or built-in analytics or advertising trackers.</p><p>The site is hosted by Vercel. Its hosting services may process technical request information to deliver and protect the site. Read <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noreferrer">Vercel’s Privacy Notice <ArrowUpRight size={14}/></a> for details about the hosting provider.</p><p>Some decorative images are loaded from Figma-hosted URLs, so your browser connects to that image host. Links to LinkedIn, GitHub, Instagram, and email also open services run by other providers. Their own privacy practices apply when you use them. If you email me, your message is handled by the email services involved.</p><p>For a privacy question about this portfolio, email <a href="mailto:arshshaurya00@gmail.com">arshshaurya00@gmail.com</a>.</p></div></section>
 }
 
 function ProjectCard({ project, index, progress, total }: { project: typeof projects[number]; index: number; progress: MotionValue<number>; total: number }) {
@@ -107,8 +111,8 @@ function ProjectCard({ project, index, progress, total }: { project: typeof proj
   return <div className="project-card-shell" style={{ top: `calc(7.5rem + ${index * 28}px)` }}><motion.article className="project-card" style={{ scale }}>
     <div className="project-top"><span className="project-num">{String(index + 1).padStart(2, '0')}</span><div className="project-title"><span>{project.type}</span><h3>{project.name}</h3></div><span className="live-button prototype-label">Working prototype</span></div>
     <div className="project-details">
-      <div className="project-description"><span className="project-kicker">CAMPUS IOT · SHARING SYSTEM</span><p>A campus umbrella borrowing and return prototype built around two ESP32 stations. Students can borrow at one station and return at another — “Take Anywhere, Return Anywhere.”</p><div className="project-tags"><span>ESP32</span><span>RFID</span><span>Node.js</span><span>JavaScript</span><span>HTML / CSS</span></div><p className="project-note">Station A includes rain detection. The physical umbrella lock is a planned enhancement.</p></div>
-      <div className="dashboard-preview" aria-label="Illustrative preview of the Smart Umbrella dashboard"><div className="dash-top"><span>SMART UMBRELLA</span><span className="dash-live"><i /> SYSTEM ONLINE</span></div><div className="dash-sub">CAMPUS STATIONS <span>LIVE OVERVIEW</span></div><div className="station-grid"><div className="station-card"><span>STATION A</span><b>RAIN SENSOR</b><em>ACTIVE</em></div><div className="station-card"><span>STATION B</span><b>RETURN POINT</b><em>ONLINE</em></div></div><div className="dash-sub transaction-title">RECENT TRANSACTIONS <span>VIEW ALL ↗</span></div><div className="transaction"><span className="transaction-icon">↗</span><span>Umbrella borrowed</span><small>STATION A</small><b>ACTIVE</b></div><div className="transaction"><span className="transaction-icon return">↙</span><span>Umbrella returned</span><small>STATION B</small><b>COMPLETE</b></div><div className="dash-bottom"><span>TAKE ANYWHERE</span><span>RETURN ANYWHERE ↗</span></div></div>
+      <div className="project-description"><span className="project-kicker">CAMPUS IOT · SHARING SYSTEM</span><p>A campus umbrella borrowing and return prototype built around two ESP32 stations. RFID cards let students borrow at one station and return at another — “Take Anywhere, Return Anywhere.” A student portal and operator dashboard show station status, umbrella availability, and transaction history.</p><div className="project-tags"><span>ESP32</span><span>RFID</span><span>Node.js</span><span>JavaScript</span><span>HTML / CSS</span></div><p className="project-note">Station A includes rain detection. The physical umbrella lock is a planned enhancement.</p></div>
+      <div className="dashboard-preview" aria-label="Illustrative preview of the Smart Umbrella dashboard"><div className="dash-top"><span>SMART UMBRELLA</span><span className="dash-live">PROTOTYPE PREVIEW</span></div><div className="dash-sub">CAMPUS STATIONS <span>STATION OVERVIEW</span></div><div className="station-grid"><div className="station-card"><span>STATION A</span><b>RAIN SENSOR</b><em>MONITORED</em></div><div className="station-card"><span>STATION B</span><b>RETURN POINT</b><em>STATION</em></div></div><div className="dash-sub transaction-title">TRANSACTION EXAMPLES <span>PORTAL PREVIEW</span></div><div className="transaction"><span className="transaction-icon">↗</span><span>Umbrella borrowed</span><small>STATION A</small><b>EXAMPLE</b></div><div className="transaction"><span className="transaction-icon return">↙</span><span>Umbrella returned</span><small>STATION B</small><b>EXAMPLE</b></div><div className="dash-bottom"><span>TAKE ANYWHERE</span><span>RETURN ANYWHERE ↗</span></div></div>
     </div>
   </motion.article></div>
 }
@@ -124,7 +128,7 @@ function ProjectProgressCard({ project, index, total }: { project: typeof projec
 }
 
 function App() {
-  return <main className="page"><Hero /><Marquee /><About /><Services /><Projects /><footer id="contact" className="footer"><span>ARSH <i>®</i> WEB DEVELOPER</span><a href="https://www.linkedin.com/in/arsh-raj-b6a628315" target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={16}/></a><a href="tel:9229539352"><Phone size={15}/> 9229539352</a><a className="contact-button whatsapp-button whatsapp-float" style={{ background: "#25D366", color: "#07170c", borderColor: "#25D366", outlineColor: "#25D366", boxShadow: "none" }} href="https://wa.me/919229539352?text=Hi%20Arsh%2C%20I%20saw%20your%20website.%20Let%E2%80%99s%20talk!" target="_blank" rel="noopener noreferrer" aria-label="Chat with Arsh on WhatsApp"><MessageCircle size={16}/> WHATSAPP</a><a href="mailto:arshshaurya00@gmail.com">LET&apos;S TALK <ArrowUpRight size={16}/></a></footer></main>
+  return <main className="page"><Hero /><Marquee /><About /><Services /><Projects /><PrivacyPolicy /><footer id="contact" className="footer"><div className="footer-brand"><span>ARSH <i>®</i></span><small>WEB DEVELOPER</small></div><nav className="footer-links" aria-label="Footer navigation"><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#projects">PROJECTS</a><a href="#privacy">PRIVACY</a></nav><div className="footer-socials"><a href="https://www.linkedin.com/in/arsh-raj-b6a628315" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15}/> LINKEDIN <ArrowUpRight size={15}/></a><a href="https://github.com/arshshaurya01/arsh-portfolio" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={15}/> GITHUB <ArrowUpRight size={15}/></a><a href="https://www.instagram.com/shauryaarsh_/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={15}/> INSTAGRAM <ArrowUpRight size={15}/></a></div><a className="footer-email" href="mailto:arshshaurya00@gmail.com">EMAIL <ArrowUpRight size={16}/></a><span className="footer-copyright">© {new Date().getFullYear()} ARSH</span></footer></main>
 }
 
 export default App
