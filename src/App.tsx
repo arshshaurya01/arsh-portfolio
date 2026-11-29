@@ -1,134 +1,74 @@
-import { useRef, useState, type MouseEvent, type ReactNode } from 'react'
-import {
-  motion, useMotionValue, useScroll, useSpring, useTransform,
-  type MotionValue,
-} from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Github, Instagram, Linkedin } from 'lucide-react'
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion'
+import { ArrowLeft, ArrowUpRight, Github, Instagram, Linkedin, X } from 'lucide-react'
 
-const portrait = '/arsh-profile.png'
-const decorations = [
-  { src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png', className: 'decor moon', x: -80, delay: .1, alt: '3D moon' },
-  { src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png', className: 'decor object-left', x: -80, delay: .25, alt: 'Abstract 3D object' },
-  { src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png', className: 'decor lego', x: 80, delay: .15, alt: '3D building block' },
-  { src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png', className: 'decor object-right', x: 80, delay: .3, alt: 'Abstract 3D sculpture' },
+type PanelName = 'about' | 'services' | 'projects' | 'contact' | 'privacy'
+const navigation: { id: PanelName; label: string }[] = [
+  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
 ]
-const services = [['Website Development', 'Personal and project websites with clear layouts, responsive pages, and practical features. My project work includes HTML, CSS, JavaScript, Node.js, and live dashboard interfaces.']]
-const projects = [{ name: 'Smart Umbrella — Campus Sharing System', type: 'Personal · Working prototype' }]
-
-function FadeIn({ children, delay = 0, duration = .7, x = 0, y = 30, className = '' }: {
-  children: ReactNode; delay?: number; duration?: number; x?: number; y?: number; className?: string
-}) {
-  return <motion.div className={className} initial={{ opacity: 0, x, y }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true, margin: '50px', amount: 0 }} transition={{ delay, duration, ease: [.25, .1, .25, 1] }}>{children}</motion.div>
-}
-
-function ContactButton({ className = '' }: { className?: string }) {
-  return <a className={`contact-button ${className}`} href="mailto:arshshaurya00@gmail.com">Contact Me <ArrowUpRight size={18} strokeWidth={2.4} /></a>
-}
+const socialLinks = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/arsh-raj-b6a628315', Icon: Linkedin },
+  { label: 'GitHub', href: 'https://github.com/arshshaurya01', Icon: Github },
+  { label: 'Instagram', href: 'https://www.instagram.com/shauryaarsh_/', Icon: Instagram },
+]
 
 function Magnet({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
-  const mx = useMotionValue(0); const my = useMotionValue(0)
-  const x = useSpring(mx, { stiffness: 160, damping: 22 }); const y = useSpring(my, { stiffness: 160, damping: 22 })
-  const [active, setActive] = useState(false)
+  const mx = useMotionValue(0)
+  const my = useMotionValue(0)
+  const x = useSpring(mx, { stiffness: 160, damping: 22 })
+  const y = useSpring(my, { stiffness: 160, damping: 22 })
   const move = (event: MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return
-    const rect = ref.current.getBoundingClientRect(); const dx = event.clientX - (rect.left + rect.width / 2); const dy = event.clientY - (rect.top + rect.height / 2)
-    if (Math.abs(dx) < rect.width / 2 + 150 && Math.abs(dy) < rect.height / 2 + 150) { mx.set(dx / 3); my.set(dy / 3); setActive(true) }
-    else reset()
+    const rect = ref.current.getBoundingClientRect()
+    mx.set((event.clientX - (rect.left + rect.width / 2)) / 12)
+    my.set((event.clientY - (rect.top + rect.height / 2)) / 12)
   }
-  const reset = () => { mx.set(0); my.set(0); setActive(false) }
-  return <motion.div ref={ref} className={`magnet ${active ? 'magnet-active' : ''}`} style={{ x, y }} onMouseMove={move} onMouseLeave={reset}>{children}</motion.div>
+  const reset = () => { mx.set(0); my.set(0) }
+  return <motion.div ref={ref} className="magnet" style={{ x, y }} onMouseMove={move} onMouseLeave={reset}>{children}</motion.div>
 }
 
-function Hero() {
-  return <section id="top" className="hero">
+function ContactButton({ onClick }: { onClick: () => void }) {
+  return <button className="contact-button" type="button" onClick={onClick}>Contact Me <ArrowUpRight size={18} strokeWidth={2.4} /></button>
+}
+
+function Hero({ onOpen }: { onOpen: (panel: PanelName) => void }) {
+  return <section className="hero">
     <nav className="navbar" aria-label="Main navigation">
-      <FadeIn delay={0} y={-20} className="nav-links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></FadeIn>
+      <div className="nav-links">{navigation.map((item) => <button key={item.id} type="button" onClick={() => onOpen(item.id)}>{item.label}</button>)}</div>
     </nav>
-    <div className="hero-title-clip"><FadeIn delay={.15} y={40}><h1 className="hero-heading">Hi, i&apos;m Arsh</h1></FadeIn></div>
-    <Magnet><FadeIn delay={.6} y={30} className="portrait-wrap"><img className="hero-portrait" src={portrait} alt="Arsh, web developer" /></FadeIn></Magnet>
-    <div className="hero-bottom"><FadeIn delay={.35} y={20}><p className="hero-tagline">an experienced web developer creating useful digital experiences</p></FadeIn><FadeIn delay={.5} y={20}><ContactButton /></FadeIn></div>
-    <a href="#gallery" className="scroll-cue" aria-label="Scroll to selected work"><ArrowDown size={17} /></a>
+    <div className="hero-title-clip"><h1 className="hero-heading">Hi, I&apos;m Arsh</h1></div>
+    <Magnet><div className="portrait-wrap"><img className="hero-portrait" src="/arsh-profile.png" alt="Arsh, web developer" /></div></Magnet>
+    <div className="hero-bottom"><p className="hero-tagline">An experienced web developer creating useful digital experiences</p><ContactButton onClick={() => onOpen('contact')} /></div>
+    <div className="home-footer"><span>SHAURYAARSH · WEB DEVELOPER</span><button type="button" onClick={() => onOpen('privacy')}>PRIVACY</button><div className="home-socials">{socialLinks.map(({ label, href, Icon }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}><Icon size={15} /></a>)}</div></div>
   </section>
 }
 
-function MarqueeRow({ images, progress, reverse = false }: { images: string[]; progress: MotionValue<number>; reverse?: boolean }) {
-  const x = useTransform(progress, [0, 1], reverse ? ['-20%', '0%'] : ['0%', '-20%'])
-  return <motion.div className="marquee-track" style={{ x }}>
-    {[...images, ...images, ...images].map((label, index) => <div className="marquee-chip" key={`${label}-${index}`}><span>SHAURYAARSH / WEB DEVELOPER</span><strong>{label}</strong></div>)}
-  </motion.div>
-}
+function PanelContent({ panel, onOpen }: { panel: PanelName; onOpen: (panel: PanelName) => void }) {
+  if (panel === 'about') return <div className="detail-copy-grid"><div><span className="detail-kicker">A LITTLE ABOUT ME</span><h2>Building useful things for the web.</h2><p>I’m Arsh, an experienced web developer who builds websites and useful digital experiences. I enjoy turning ideas into clear, easy-to-use interfaces and working with practical technology.</p><p>My Smart Umbrella project brings together a student portal, operator dashboard, ESP32 stations, RFID access, rain detection, and transaction tracking.</p><ContactButton onClick={() => onOpen('contact')} /></div><aside className="detail-side-card"><img src="/arsh-profile.png" alt="Arsh" /><span>ARSH</span><small>WEB DEVELOPER</small></aside></div>
 
-function Marquee() {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const progress = useTransform(scrollYProgress, [0, 1], [0, 1])
-  return <section className="marquee-section" id="gallery" ref={ref} aria-label="Selected visual work">
-    <div className="marquee-row"><MarqueeRow images={['WEBSITES','WEB DEVELOPMENT','INTERFACES','CAMPUS IOT']} progress={progress} /></div>
-    <div className="marquee-row"><MarqueeRow images={['JAVASCRIPT','NODE.JS','HTML / CSS','ESP32 + RFID']} progress={progress} reverse /></div>
-  </section>
-}
+  if (panel === 'services') return <div><span className="detail-kicker">WHAT I DO</span><h2>Services</h2><article className="service-detail-card"><span className="detail-index">01</span><div><h3>Website Development</h3><p>Personal and project websites with clear layouts, responsive pages, and practical features. My project work includes HTML, CSS, JavaScript, Node.js, and dashboard interfaces.</p></div></article><div className="detail-skills"><span className="detail-kicker">TOOLS USED IN MY PROJECTS</span><div className="skills-list"><span>HTML / CSS</span><span>JavaScript</span><span>Node.js</span><span>ESP32</span><span>RFID</span><span>Rain sensing</span></div></div></div>
 
-function AnimatedText({ text }: { text: string }) {
-  const ref = useRef<HTMLParagraphElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.2'] })
-  const words = text.split(' ')
-  let charOffset = 0
-  return <p className="animated-copy" ref={ref} aria-label={text}>{words.map((word, wordIndex) => {
-    const start = charOffset; charOffset += word.length + 1
-    return <span className="word" key={`${word}-${wordIndex}`}>{word.split('').map((char, charIndex) => {
-      const index = start + charIndex
-      return <RevealChar key={`${index}-${char}`} progress={scrollYProgress} index={index} total={text.length}>{char}</RevealChar>
-    })}{wordIndex < words.length - 1 && <span> </span>}</span>
-  })}</p>
-}
+  if (panel === 'projects') return <div><span className="detail-kicker">PERSONAL · WORKING PROTOTYPE</span><h2>Smart Umbrella</h2><p className="detail-lead">A campus sharing system with a “Take Anywhere, Return Anywhere” borrowing flow.</p><div className="project-detail-grid"><article className="project-detail-card"><h3>How it works</h3><p>Two ESP32-based stations use RFID cards to borrow and return umbrellas. A student portal and operator dashboard show station status, umbrella availability, and transaction history.</p><p>Station A also has rain detection. A physical umbrella lock is a planned enhancement.</p><div className="project-tags"><span>ESP32</span><span>RFID</span><span>Node.js</span><span>JavaScript</span><span>HTML / CSS</span></div></article><div className="project-preview-card"><span>SMART UMBRELLA</span><b>PROTOTYPE PREVIEW</b><div><i>STATION A</i><strong>Rain sensor</strong><small>Monitored</small></div><div><i>STATION B</i><strong>Return point</strong><small>Campus station</small></div><footer>TAKE ANYWHERE · RETURN ANYWHERE</footer></div></div></div>
 
-function RevealChar({ progress, index, total, children }: { progress: MotionValue<number>; index: number; total: number; children: string }) {
-  const start = index / total; const end = start + 1 / total
-  const opacity = useTransform(progress, [start, end], [.2, 1])
-  return <motion.span style={{ opacity }}>{children}</motion.span>
-}
+  if (panel === 'contact') return <div className="contact-panel"><span className="detail-kicker">GET IN TOUCH</span><h2>Have a website idea?</h2><p className="detail-lead">Send me an email and tell me what you’re looking to build.</p><a className="contact-email-card" href="mailto:arshshaurya00@gmail.com"><span>EMAIL</span><strong>arshshaurya00@gmail.com</strong><ArrowUpRight size={22} /></a><div className="contact-social-list">{socialLinks.map(({ label, href, Icon }) => <a key={label} href={href} target="_blank" rel="noreferrer"><Icon size={18} />{label}<ArrowUpRight size={16} /></a>)}</div><button className="text-link-button" type="button" onClick={() => onOpen('privacy')}>Read the privacy policy <ArrowUpRight size={15} /></button></div>
 
-function About() {
-  const copy = "I’m Arsh, an experienced web developer who builds websites and useful digital experiences. I enjoy turning ideas into clear, easy-to-use interfaces and working with practical technology. My Smart Umbrella project brings together a student portal, operator dashboard, ESP32 stations, RFID access, rain detection, and transaction tracking."
-  return <section id="about" className="about-section">
-    {decorations.map((item) => <FadeIn key={item.alt} delay={item.delay} duration={.9} x={item.x} className={item.className}><img src={item.src} loading="lazy" alt={item.alt} /></FadeIn>)}
-    <div className="about-content"><FadeIn><h2 className="hero-heading section-heading">About me</h2></FadeIn><FadeIn delay={.1} className="about-copy-wrap"><AnimatedText text={copy} /></FadeIn><FadeIn delay={.25}><ContactButton /></FadeIn></div>
-  </section>
-}
-
-function Services() {
-  return <section id="services" className="services-section"><FadeIn><h2 className="section-heading services-heading">Services</h2></FadeIn><div className="service-list">{services.map(([name, description], index) => <FadeIn key={name} delay={index * .1} className="service-item"><span className="service-number">{String(index + 1).padStart(2, '0')}</span><div className="service-copy"><h3>{name}</h3><p>{description}</p></div></FadeIn>)}</div><FadeIn className="skills-block"><span className="skills-kicker">TOOLS USED IN MY PROJECTS</span><div className="skills-list"><span>HTML / CSS</span><span>JavaScript</span><span>Node.js</span><span>ESP32</span><span>RFID</span><span>Rain sensing</span></div></FadeIn></section>
-}
-
-function PrivacyPolicy() {
-  return <section id="privacy" className="privacy-section"><div className="privacy-inner"><span className="privacy-kicker">SITE INFORMATION</span><h2>Privacy Policy</h2><p className="privacy-updated">Last updated: November 30, 2026</p><p>This portfolio is a personal showcase. It does not have a contact form, account sign-in, or built-in analytics or advertising trackers.</p><p>The site is hosted by Vercel. Its hosting services may process technical request information to deliver and protect the site. Read <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noreferrer">Vercel’s Privacy Notice <ArrowUpRight size={14}/></a> for details about the hosting provider.</p><p>Some decorative images are loaded from Figma-hosted URLs, so your browser connects to that image host. Links to LinkedIn, GitHub, Instagram, and email also open services run by other providers. Their own privacy practices apply when you use them. If you email me, your message is handled by the email services involved.</p><p>For a privacy question about this portfolio, email <a href="mailto:arshshaurya00@gmail.com">arshshaurya00@gmail.com</a>.</p></div></section>
-}
-
-function ProjectCard({ project, index, progress, total }: { project: typeof projects[number]; index: number; progress: MotionValue<number>; total: number }) {
-  const targetScale = 1 - (total - 1 - index) * .03
-  const scale = useTransform(progress, [0, 1], [1, targetScale])
-  return <div className="project-card-shell" style={{ top: `calc(7.5rem + ${index * 28}px)` }}><motion.article className="project-card" style={{ scale }}>
-    <div className="project-top"><span className="project-num">{String(index + 1).padStart(2, '0')}</span><div className="project-title"><span>{project.type}</span><h3>{project.name}</h3></div><span className="live-button prototype-label">Working prototype</span></div>
-    <div className="project-details">
-      <div className="project-description"><span className="project-kicker">CAMPUS IOT · SHARING SYSTEM</span><p>A campus umbrella borrowing and return prototype built around two ESP32 stations. RFID cards let students borrow at one station and return at another — “Take Anywhere, Return Anywhere.” A student portal and operator dashboard show station status, umbrella availability, and transaction history.</p><div className="project-tags"><span>ESP32</span><span>RFID</span><span>Node.js</span><span>JavaScript</span><span>HTML / CSS</span></div><p className="project-note">Station A includes rain detection. The physical umbrella lock is a planned enhancement.</p></div>
-      <div className="dashboard-preview" aria-label="Illustrative preview of the Smart Umbrella dashboard"><div className="dash-top"><span>SMART UMBRELLA</span><span className="dash-live">PROTOTYPE PREVIEW</span></div><div className="dash-sub">CAMPUS STATIONS <span>STATION OVERVIEW</span></div><div className="station-grid"><div className="station-card"><span>STATION A</span><b>RAIN SENSOR</b><em>MONITORED</em></div><div className="station-card"><span>STATION B</span><b>RETURN POINT</b><em>STATION</em></div></div><div className="dash-sub transaction-title">TRANSACTION EXAMPLES <span>PORTAL PREVIEW</span></div><div className="transaction"><span className="transaction-icon">↗</span><span>Umbrella borrowed</span><small>STATION A</small><b>EXAMPLE</b></div><div className="transaction"><span className="transaction-icon return">↙</span><span>Umbrella returned</span><small>STATION B</small><b>EXAMPLE</b></div><div className="dash-bottom"><span>TAKE ANYWHERE</span><span>RETURN ANYWHERE ↗</span></div></div>
-    </div>
-  </motion.article></div>
-}
-
-function Projects() {
-  return <section id="projects" className="projects-section"><FadeIn><h2 className="section-heading project-heading hero-heading">Projects</h2></FadeIn><div className="project-stack-list">{projects.map((project, index) => <ProjectProgressCard key={project.name} project={project} index={index} total={projects.length} />)}</div></section>
-}
-
-function ProjectProgressCard({ project, index, total }: { project: typeof projects[number]; index: number; total: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  return <div ref={ref} className="project-card-container"><ProjectCard project={project} index={index} total={total} progress={scrollYProgress} /></div>
+  return <div className="privacy-panel"><span className="detail-kicker">SITE INFORMATION</span><h2>Privacy Policy</h2><p className="detail-muted">Last updated: November 30, 2026</p><p>This portfolio is a personal showcase. It does not have a contact form, account sign-in, or built-in analytics or advertising trackers.</p><p>The site is hosted by Vercel. Its hosting services may process technical request information to deliver and protect the site. Read <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noreferrer">Vercel’s Privacy Notice <ArrowUpRight size={14} /></a> for details about the hosting provider.</p><p>Some decorative images are loaded from Figma-hosted URLs, so your browser connects to that image host. Links to LinkedIn, GitHub, Instagram, and email also open services run by other providers. Their own privacy practices apply when you use them. If you email me, your message is handled by the email services involved.</p><p>For a privacy question about this portfolio, email <a href="mailto:arshshaurya00@gmail.com">arshshaurya00@gmail.com</a>.</p></div>
 }
 
 function App() {
-  return <main className="page"><Hero /><Marquee /><About /><Services /><Projects /><PrivacyPolicy /><footer id="contact" className="footer"><div className="footer-brand"><span>ARSH <i>®</i></span><small>WEB DEVELOPER</small></div><nav className="footer-links" aria-label="Footer navigation"><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#projects">PROJECTS</a><a href="#privacy">PRIVACY</a></nav><div className="footer-socials"><a href="https://www.linkedin.com/in/arsh-raj-b6a628315" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15}/> LINKEDIN <ArrowUpRight size={15}/></a><a href="https://github.com/arshshaurya01/arsh-portfolio" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={15}/> GITHUB <ArrowUpRight size={15}/></a><a href="https://www.instagram.com/shauryaarsh_/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={15}/> INSTAGRAM <ArrowUpRight size={15}/></a></div><a className="footer-email" href="mailto:arshshaurya00@gmail.com">EMAIL <ArrowUpRight size={16}/></a><span className="footer-copyright">© {new Date().getFullYear()} ARSH</span></footer></main>
+  const [activePanel, setActivePanel] = useState<PanelName | null>(null)
+  useEffect(() => {
+    if (!activePanel) return
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setActivePanel(null) }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [activePanel])
+
+  return <main className="page"><Hero onOpen={setActivePanel} /><AnimatePresence>{activePanel && <motion.section className="detail-overlay" role="dialog" aria-modal="true" aria-label={`${activePanel} details`} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 18 }} transition={{ duration: .22 }}><header className="detail-header"><button className="back-button" type="button" onClick={() => setActivePanel(null)}><ArrowLeft size={18} /> HOME</button><span>ARSH <i>®</i></span><button className="close-button" type="button" aria-label="Close details" onClick={() => setActivePanel(null)}><X size={20} /></button></header><div className={`detail-content detail-${activePanel}`} key={activePanel}><PanelContent panel={activePanel} onOpen={setActivePanel} /></div></motion.section>}</AnimatePresence></main>
 }
 
 export default App
