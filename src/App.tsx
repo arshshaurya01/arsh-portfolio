@@ -3,7 +3,7 @@ import {
   motion, useMotionValue, useScroll, useSpring, useTransform,
   type MotionValue,
 } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Check, Copy, Github, Instagram, Linkedin, Mail, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, Copy, Github, Instagram, Linkedin, Mail, MessageCircle, X } from 'lucide-react'
 
 const portrait = '/arsh-profile.png'
 const decorations = [
@@ -47,7 +47,7 @@ function Hero({ onContact }: { onContact: () => void }) {
     </nav>
     <div className="hero-title-clip"><FadeIn delay={.15} y={40}><h1 className="hero-heading">Hi, i&apos;m Arsh</h1></FadeIn></div>
     <Magnet><FadeIn delay={.6} y={30} className="portrait-wrap"><img className="hero-portrait" src={portrait} alt="Arsh, web developer" /></FadeIn></Magnet>
-    <div className="hero-bottom"><FadeIn delay={.35} y={20}><p className="hero-tagline">an experienced web developer creating useful digital experiences</p></FadeIn><FadeIn delay={.5} y={20}><ContactButton onClick={onContact} /></FadeIn></div>
+    <div className="hero-bottom"><FadeIn delay={.35} y={20}><p className="hero-tagline">web developer creating useful digital experiences</p></FadeIn><FadeIn delay={.5} y={20}><ContactButton onClick={onContact} /></FadeIn></div>
     <a href="#gallery" className="scroll-cue" aria-label="Scroll to selected work"><ArrowDown size={17} /></a>
   </section>
 }
@@ -138,10 +138,11 @@ function ContactModal({ onClose }: { onClose: () => void }) {
   const subject = encodeURIComponent('Website enquiry')
   const message = encodeURIComponent('Hi Arsh, I saw your portfolio and would like to talk about a website. Let’s connect!')
   return <div className="contact-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}><section className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"><header className="contact-modal-header"><span>CONTACT ARSH</span><button type="button" aria-label="Close contact options" onClick={onClose}><X size={20}/></button></header><div className="contact-modal-body"><span className="contact-modal-kicker">LET&apos;S CONNECT</span><h2 id="contact-modal-title">Choose how to reach me.</h2><p>Pick a contact option below. Email opens with a message ready to send.</p><div className="contact-option-grid">
-    <a className="contact-option" href={`mailto:arshshaurya00@gmail.com?subject=${subject}&body=${message}`}><span className="contact-option-icon"><Mail size={20}/></span><span><strong>Email Arsh</strong><small>Opens a ready-to-send email</small></span><ArrowUpRight size={18}/></a>
-    <a className="contact-option" href="https://www.linkedin.com/in/arsh-raj-b6a628315" target="_blank" rel="noreferrer"><span className="contact-option-icon"><Linkedin size={20}/></span><span><strong>LinkedIn</strong><small>Open Arsh&apos;s profile</small></span><ArrowUpRight size={18}/></a>
-    <a className="contact-option" href="https://www.instagram.com/shauryaarsh_/" target="_blank" rel="noreferrer"><span className="contact-option-icon"><Instagram size={20}/></span><span><strong>Instagram</strong><small>Open Arsh&apos;s profile</small></span><ArrowUpRight size={18}/></a>
-    <a className="contact-option" href="https://github.com/arshshaurya01" target="_blank" rel="noreferrer"><span className="contact-option-icon"><Github size={20}/></span><span><strong>GitHub</strong><small>Explore Arsh&apos;s work</small></span><ArrowUpRight size={18}/></a>
+    <a className="contact-option" data-channel="whatsapp" href={`https://wa.me/919229539352?text=${message}`} target="_blank" rel="noreferrer"><span className="contact-option-icon"><MessageCircle size={22}/></span><span><strong>WhatsApp</strong><small>Chat with Arsh · message ready</small></span><ArrowUpRight size={18}/></a>
+    <a className="contact-option" data-channel="email" href={`mailto:arshshaurya00@gmail.com?subject=${subject}&body=${message}`}><span className="contact-option-icon"><Mail size={22}/></span><span><strong>Email Arsh</strong><small>Opens a ready-to-send email</small></span><ArrowUpRight size={18}/></a>
+    <a className="contact-option" data-channel="linkedin" href="https://www.linkedin.com/in/arsh-raj-b6a628315" target="_blank" rel="noreferrer"><span className="contact-option-icon"><Linkedin size={22}/></span><span><strong>LinkedIn</strong><small>Open Arsh&apos;s profile</small></span><ArrowUpRight size={18}/></a>
+    <a className="contact-option" data-channel="instagram" href="https://www.instagram.com/shauryaarsh_/" target="_blank" rel="noreferrer"><span className="contact-option-icon"><Instagram size={22}/></span><span><strong>Instagram</strong><small>Open Arsh&apos;s profile</small></span><ArrowUpRight size={18}/></a>
+    <a className="contact-option" data-channel="github" href="https://github.com/arshshaurya01" target="_blank" rel="noreferrer"><span className="contact-option-icon"><Github size={22}/></span><span><strong>GitHub</strong><small>Explore Arsh&apos;s work</small></span><ArrowUpRight size={18}/></a>
   </div><div className="contact-ready-message"><span>Message to use: “Hi Arsh, I saw your portfolio and would like to talk about a website. Let’s connect!”</span><button type="button" onClick={async () => { await navigator.clipboard.writeText('Hi Arsh, I saw your portfolio and would like to talk about a website. Let’s connect!'); setCopied(true); window.setTimeout(() => setCopied(false), 1800) }}>{copied ? <Check size={14}/> : <Copy size={14}/>} {copied ? 'COPIED' : 'COPY MESSAGE'}</button><small>Email opens with this message ready. Copy it for a social message.</small></div></div></section></div>
 }
 
