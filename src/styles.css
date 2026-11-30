@@ -111,6 +111,9 @@
 .contact-option[data-channel="github"]{--tile-bg:linear-gradient(135deg,#525b67,#30353d);--channel-color:#fff;--channel-bg:#ffffff24;--channel-border:#ffffff70;--channel-shadow:#0002;--channel-glow:#ffffff20}
 .contact-option-grid{column-gap:14px;row-gap:14px}
 @media(max-width:767px){.contact-option{min-height:112px}.contact-option strong{font-size:15px}.contact-option small{font-size:11px}}
+
+/* On phones, widen Arsh's portrait while keeping its existing height. */
+@media(max-width:767px){.magnet{width:min(84vw,440px)}.hero-portrait{width:100%;height:min(55vh,500px);max-height:56vh}}
 .magnet{margin-left:clamp(-260px,-20.25vw,0px)}.hero-portrait{width:100%;height:min(68vh,650px);max-height:68vh;object-fit:cover;object-position:center 30%}
 @media(max-width:767px){.magnet{top:calc(50% + 40px);bottom:auto;margin-left:clamp(-195px,-34vw,0px);margin-top:-27.5vh}.hero-portrait{height:min(55vh,500px);max-height:56vh}.hero-bottom{bottom:70px}}
 
