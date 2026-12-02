@@ -13,6 +13,7 @@ const decorations = [
   { src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png', className: 'decor object-right', x: 80, delay: .3, alt: 'Abstract 3D sculpture' },
 ]
 const services = [
+  ['Website Development', 'Personal and project websites with clear layouts, responsive pages, and practical features. My project work includes HTML, CSS, JavaScript, Node.js, and live dashboard interfaces.'],
   ['Idea to Live Website', 'From a rough idea to a polished, responsive website—planned, built, and ready to share.'],
   ['Frontend That Feels Right', 'Interactive pages made with HTML, CSS, and JavaScript, designed to feel clear and natural on every screen.'],
   ['Hardware Meets the Web', 'Connect ESP32 and RFID systems to dashboards that make real-world activity easy to see and manage.'],
