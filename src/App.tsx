@@ -14,6 +14,17 @@ const decorations = [
 ]
 const services = [['Website Development', 'Personal and project websites with clear layouts, responsive pages, and practical features. My project work includes HTML, CSS, JavaScript, Node.js, and live dashboard interfaces.']]
 const projects = [{ name: 'Smart Umbrella — Campus Sharing System', type: 'Personal · Working prototype' }]
+const projectImages = [
+  { src: '/projects/smart-umbrella/01-smart-umbrella-system.png', title: 'Smart Umbrella system', alt: 'Smart Umbrella system overview with the campus borrowing and operations experience' },
+  { src: '/projects/smart-umbrella/02-homepage.png', title: 'Project homepage', alt: 'Smart Umbrella campus homepage with student and operator entry points' },
+  { src: '/projects/smart-umbrella/03-account-access.png', title: 'Account access', alt: 'Smart Umbrella account access screen' },
+  { src: '/projects/smart-umbrella/04-student-borrowing.png', title: 'Student borrowing', alt: 'Student umbrella borrowing flow' },
+  { src: '/projects/smart-umbrella/05-operator-dashboard.png', title: 'Operator dashboard', alt: 'Operator dashboard showing station and umbrella status' },
+  { src: '/projects/smart-umbrella/06-rfid-and-people.png', title: 'RFID and people', alt: 'RFID card and campus people management screens' },
+  { src: '/projects/smart-umbrella/07-transaction-history.png', title: 'Transaction history', alt: 'Umbrella loan and return transaction history screens' },
+  { src: '/projects/smart-umbrella/08-stations-and-analytics.png', title: 'Stations and analytics', alt: 'Station status and usage analytics screens' },
+  { src: '/projects/smart-umbrella/09-explore-live-website.png', title: 'Website preview', alt: 'Smart Umbrella project website preview' },
+]
 
 function FadeIn({ children, delay = 0, duration = .7, x = 0, y = 30, className = '' }: {
   children: ReactNode; delay?: number; duration?: number; x?: number; y?: number; className?: string
@@ -105,6 +116,22 @@ function PrivacyPolicy() {
   return <section id="privacy" className="privacy-section"><div className="privacy-inner"><span className="privacy-kicker">SITE INFORMATION</span><h2>Privacy Policy</h2><p className="privacy-updated">Last updated: November 30, 2026</p><p>This portfolio is a personal showcase. It does not have a contact form, account sign-in, or built-in analytics or advertising trackers.</p><p>The site is hosted by Vercel. Its hosting services may process technical request information to deliver and protect the site. Read <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noreferrer">Vercel’s Privacy Notice <ArrowUpRight size={14}/></a> for details about the hosting provider.</p><p>Some decorative images are loaded from Figma-hosted URLs, so your browser connects to that image host. Links to LinkedIn, GitHub, Instagram, and email also open services run by other providers. Their own privacy practices apply when you use them. If you email me, your message is handled by the email services involved.</p><p>For a privacy question about this portfolio, email <a href="mailto:arshshaurya00@gmail.com">arshshaurya00@gmail.com</a>.</p></div></section>
 }
 
+function ProjectImageGallery() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activeImage = projectImages[activeIndex]
+  return <div className="project-image-gallery" aria-label="Smart Umbrella project images">
+    <figure className="project-image-frame">
+      <img src={activeImage.src} alt={activeImage.alt} loading="lazy" />
+      <figcaption><span>{activeImage.title}</span><span>{String(activeIndex + 1).padStart(2, '0')} / {String(projectImages.length).padStart(2, '0')}</span></figcaption>
+    </figure>
+    <div className="project-image-thumbnails" role="group" aria-label="Choose a Smart Umbrella project image">
+      {projectImages.map((image, index) => <button key={image.src} type="button" className={index === activeIndex ? 'is-active' : ''} aria-label={`Show ${image.title}`} aria-pressed={index === activeIndex} onClick={() => setActiveIndex(index)}>
+        <img src={image.src} alt="" loading="lazy" />
+      </button>)}
+    </div>
+  </div>
+}
+
 function ProjectCard({ project, index, progress, total }: { project: typeof projects[number]; index: number; progress: MotionValue<number>; total: number }) {
   const targetScale = 1 - (total - 1 - index) * .03
   const scale = useTransform(progress, [0, 1], [1, targetScale])
@@ -112,7 +139,7 @@ function ProjectCard({ project, index, progress, total }: { project: typeof proj
     <div className="project-top"><span className="project-num">{String(index + 1).padStart(2, '0')}</span><div className="project-title"><span>{project.type}</span><h3>{project.name}</h3></div><span className="live-button prototype-label">Working prototype</span></div>
     <div className="project-details">
       <div className="project-description"><span className="project-kicker">CAMPUS IOT · SHARING SYSTEM</span><p>A campus umbrella borrowing and return prototype built around two ESP32 stations. RFID cards let students borrow at one station and return at another — “Take Anywhere, Return Anywhere.” A student portal and operator dashboard show station status, umbrella availability, and transaction history.</p><div className="project-tags"><span>ESP32</span><span>RFID</span><span>Node.js</span><span>JavaScript</span><span>HTML / CSS</span></div><p className="project-note">Station A includes rain detection. The physical umbrella lock is a planned enhancement.</p></div>
-      <div className="dashboard-preview" aria-label="Illustrative preview of the Smart Umbrella dashboard"><div className="dash-top"><span>SMART UMBRELLA</span><span className="dash-live">PROTOTYPE PREVIEW</span></div><div className="dash-sub">CAMPUS STATIONS <span>STATION OVERVIEW</span></div><div className="station-grid"><div className="station-card"><span>STATION A</span><b>RAIN SENSOR</b><em>MONITORED</em></div><div className="station-card"><span>STATION B</span><b>RETURN POINT</b><em>STATION</em></div></div><div className="dash-sub transaction-title">TRANSACTION EXAMPLES <span>PORTAL PREVIEW</span></div><div className="transaction"><span className="transaction-icon">↗</span><span>Umbrella borrowed</span><small>STATION A</small><b>EXAMPLE</b></div><div className="transaction"><span className="transaction-icon return">↙</span><span>Umbrella returned</span><small>STATION B</small><b>EXAMPLE</b></div><div className="dash-bottom"><span>TAKE ANYWHERE</span><span>RETURN ANYWHERE ↗</span></div></div>
+      <ProjectImageGallery />
     </div>
   </motion.article></div>
 }

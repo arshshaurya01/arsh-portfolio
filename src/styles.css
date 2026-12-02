@@ -157,3 +157,18 @@
 .hero-bottom .contact-button{margin-right:96px}
 @media(max-width:767px){.hero-bottom .contact-button{margin-right:74px}}
 @media(max-width:767px){.hero-bottom .contact-button{margin-right:0}}
+
+/* Smart Umbrella project image gallery */
+.project-image-gallery{min-height:0;align-self:stretch;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;overflow:hidden}
+.project-image-frame{position:relative;min-height:0;height:100%;margin:0;padding:8px;border:1px solid #D7E2EA38;border-radius:24px;background:radial-gradient(ellipse at 50% 38%,#182744,#0e1119 74%);overflow:hidden;display:grid;place-items:center}
+.project-image-frame>img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:13px}
+.project-image-frame figcaption{position:absolute;inset:auto 0 0;padding:30px 14px 12px;background:linear-gradient(transparent,#0c0c0cf0);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;color:#f3f4f7;font-size:12px;letter-spacing:.06em}
+.project-image-frame figcaption span:last-child{color:#c0c7d2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.project-image-thumbnails{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 6px;scrollbar-width:thin;scrollbar-color:#d7e2ea55 transparent}
+.project-image-thumbnails button{flex:0 0 48px;aspect-ratio:4/5;overflow:hidden;padding:0;border:1px solid #D7E2EA55;border-radius:8px;background:#111;opacity:.7;cursor:pointer;transition:opacity .2s,border-color .2s,transform .2s}
+.project-image-thumbnails button:hover{opacity:1;transform:translateY(-2px)}
+.project-image-thumbnails button.is-active{opacity:1;border-color:#d8b7ff;box-shadow:0 0 0 1px #b600a866}
+.project-image-thumbnails img{display:block;width:100%;height:100%;object-fit:cover}
+.project-image-thumbnails button:focus-visible{outline:2px solid #e7c4ff;outline-offset:2px}
+@media(max-width:767px){.project-image-gallery{grid-template-rows:minmax(250px,1fr) auto}.project-image-frame{aspect-ratio:4/5}.project-image-thumbnails button{flex-basis:44px}}
+@media(max-width:560px){.project-card{min-height:900px}.project-image-gallery{min-height:440px}.project-image-frame{height:auto;aspect-ratio:4/5}.project-image-frame>img{width:100%;height:100%}.project-image-thumbnails button{flex-basis:42px}}
