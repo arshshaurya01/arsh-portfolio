@@ -58,7 +58,7 @@ function Hero({ onContact }: { onContact: () => void }) {
     </nav>
     <div className="hero-title-clip"><FadeIn delay={.15} y={40}><h1 className="hero-heading">Hi, i&apos;m Arsh</h1></FadeIn></div>
     <Magnet><FadeIn delay={.6} y={30} className="portrait-wrap"><img className="hero-portrait" src={portrait} alt="Arsh, web developer" /></FadeIn></Magnet>
-    <div className="hero-bottom"><FadeIn delay={.35} y={20}><p className="hero-tagline">web developer creating useful digital experiences</p></FadeIn><FadeIn delay={.5} y={20}><ContactButton onClick={onContact} /></FadeIn></div>
+    <div className="hero-bottom"><FadeIn delay={.35} y={20}><p className="hero-tagline">Thoughtful websites. Useful digital experiences.</p></FadeIn><FadeIn delay={.5} y={20}><ContactButton onClick={onContact} /></FadeIn></div>
     <a href="#gallery" className="scroll-cue" aria-label="Scroll to selected work"><ArrowDown size={17} /></a>
   </section>
 }
