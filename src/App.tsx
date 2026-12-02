@@ -101,7 +101,7 @@ function RevealChar({ progress, index, total, children }: { progress: MotionValu
 }
 
 function About({ onContact }: { onContact: () => void }) {
-  const copy = "I’m Arsh, an experienced web developer who builds websites and useful digital experiences. I enjoy turning ideas into clear, easy-to-use interfaces and working with practical technology. My Smart Umbrella project brings together a student portal, operator dashboard, ESP32 stations, RFID access, rain detection, and transaction tracking."
+  const copy = "I’m Arsh, a web developer focused on building clear, easy-to-use websites. I enjoy taking an idea from the first sketch to a polished experience, and I pay attention to details that help a site work smoothly across devices. I’m always learning and exploring better ways to build for the web."
   return <section id="about" className="about-section">
     {decorations.map((item) => <FadeIn key={item.alt} delay={item.delay} duration={.9} x={item.x} className={item.className}><img src={item.src} loading="lazy" alt={item.alt} /></FadeIn>)}
     <div className="about-content"><FadeIn><h2 className="hero-heading section-heading">About me</h2></FadeIn><FadeIn delay={.1} className="about-copy-wrap"><AnimatedText text={copy} /></FadeIn><FadeIn delay={.25}><ContactButton onClick={onContact} /></FadeIn></div>
