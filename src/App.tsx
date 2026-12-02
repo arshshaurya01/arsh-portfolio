@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import {
-  motion, useMotionValue, useScroll, useSpring, useTransform,
+  AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform,
   type MotionValue,
 } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Github, Instagram, Linkedin, Mail, MessageCircle, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Github, Instagram, Linkedin, Mail, MessageCircle, X } from 'lucide-react'
 
 const portrait = '/arsh-profile.png'
 const decorations = [
@@ -119,9 +119,15 @@ function PrivacyPolicy() {
 function ProjectImageGallery() {
   const [activeIndex, setActiveIndex] = useState(0)
   const activeImage = projectImages[activeIndex]
+  const showImage = (direction: -1 | 1) => setActiveIndex((current) => (current + direction + projectImages.length) % projectImages.length)
   return <div className="project-image-gallery" aria-label="Smart Umbrella project images">
     <figure className="project-image-frame">
-      <img src={activeImage.src} alt={activeImage.alt} loading="lazy" />
+      <AnimatePresence initial={false} mode="wait">
+        <motion.img key={activeImage.src} className="project-gallery-slide" src={activeImage.src} alt={activeImage.alt} loading="lazy"
+          initial={{ opacity: 0, x: 70, rotateY: 72, scaleX: .9 }} animate={{ opacity: 1, x: 0, rotateY: 0, scaleX: 1 }} exit={{ opacity: 0, x: -55, rotateY: -82, scaleX: .88 }} transition={{ duration: .65, ease: [.22, .68, 0, 1] }} style={{ transformOrigin: 'right center' }} />
+      </AnimatePresence>
+      <button className="project-gallery-control previous" type="button" aria-label="Previous project photo" onClick={() => showImage(-1)}><ChevronLeft size={22}/></button>
+      <button className="project-gallery-control next" type="button" aria-label="Next project photo" onClick={() => showImage(1)}><ChevronRight size={22}/></button>
       <figcaption><span>{activeImage.title}</span><span>{String(activeIndex + 1).padStart(2, '0')} / {String(projectImages.length).padStart(2, '0')}</span></figcaption>
     </figure>
     <div className="project-image-thumbnails" role="group" aria-label="Choose a Smart Umbrella project image">

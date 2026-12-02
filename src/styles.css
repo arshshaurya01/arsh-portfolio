@@ -178,5 +178,11 @@
 .project-image-gallery{grid-template-rows:minmax(390px,1fr) auto}
 .project-image-frame{min-height:390px}
 .project-image-frame>img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.project-image-frame{perspective:1100px;transform-style:preserve-3d}
+.project-image-frame>.project-gallery-slide{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain;border-radius:13px;backface-visibility:hidden}
+.project-gallery-control{position:absolute;z-index:2;top:50%;width:42px;height:42px;display:grid;place-items:center;transform:translateY(-50%);border:1px solid #d7e2ea55;border-radius:50%;background:#080a0ed9;color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.project-gallery-control:hover{background:#6b3ac9;transform:translateY(-50%) scale(1.06)}
+.project-gallery-control.previous{left:16px}.project-gallery-control.next{right:16px}
+.project-gallery-control:focus-visible{outline:2px solid #e7c4ff;outline-offset:3px}
 @media(max-width:767px){.project-image-gallery{grid-template-rows:minmax(300px,1fr) auto}}
 @media(max-width:560px){.project-card-container{height:auto;min-height:0}.project-image-gallery{min-height:440px}.project-image-frame{min-height:0}}
