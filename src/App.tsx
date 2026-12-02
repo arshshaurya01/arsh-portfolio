@@ -101,7 +101,7 @@ function RevealChar({ progress, index, total, children }: { progress: MotionValu
 }
 
 function About({ onContact }: { onContact: () => void }) {
-  const copy = "I’m Arsh, a web developer focused on building clear, easy-to-use websites. I enjoy taking an idea from the first sketch to a polished experience, and I pay attention to details that help a site work smoothly across devices. I’m always learning and exploring better ways to build for the web."
+  const copy = "I’m Arsh, a web developer who enjoys turning ideas into clear, easy-to-use websites. I like thinking through how a page should look, how people will move through it, and what will make it feel simple on both desktop and mobile. I pay attention to the details—from layout and readability to the small interactions that make a website feel polished. I’m always learning, trying new tools, and improving how I build for the web. I enjoy the process of taking an idea from an early sketch to a finished experience that feels useful and thoughtfully made."
   return <section id="about" className="about-section">
     {decorations.map((item) => <FadeIn key={item.alt} delay={item.delay} duration={.9} x={item.x} className={item.className}><img src={item.src} loading="lazy" alt={item.alt} /></FadeIn>)}
     <div className="about-content"><FadeIn><h2 className="hero-heading section-heading">About me</h2></FadeIn><FadeIn delay={.1} className="about-copy-wrap"><AnimatedText text={copy} /></FadeIn><FadeIn delay={.25}><ContactButton onClick={onContact} /></FadeIn></div>
