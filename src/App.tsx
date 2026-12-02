@@ -12,7 +12,12 @@ const decorations = [
   { src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png', className: 'decor lego', x: 80, delay: .15, alt: '3D building block' },
   { src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png', className: 'decor object-right', x: 80, delay: .3, alt: 'Abstract 3D sculpture' },
 ]
-const services = [['Website Development', 'Personal and project websites with clear layouts, responsive pages, and practical features. My project work includes HTML, CSS, JavaScript, Node.js, and live dashboard interfaces.']]
+const services = [
+  ['Idea to Live Website', 'From a rough idea to a polished, responsive website—planned, built, and ready to share.'],
+  ['Frontend That Feels Right', 'Interactive pages made with HTML, CSS, and JavaScript, designed to feel clear and natural on every screen.'],
+  ['Hardware Meets the Web', 'Connect ESP32 and RFID systems to dashboards that make real-world activity easy to see and manage.'],
+  ['Give Your Website a Level-Up', 'Improve an existing site with cleaner layouts, mobile-friendly fixes, and practical new features.'],
+]
 const projects = [{ name: 'Smart Umbrella — Campus Sharing System', type: 'Personal · Working prototype' }]
 const projectImages = [
   { src: '/projects/smart-umbrella/01-smart-umbrella-system.png', title: 'Smart Umbrella system', alt: 'Smart Umbrella system overview with the campus borrowing and operations experience' },
